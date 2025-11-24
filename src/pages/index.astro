@@ -1,16 +1,47 @@
 ---
+import { getCollection } from 'astro:content';
+import AboutBlock from '../components/AboutBlock.astro';
+import CategoryNav from '../components/CategoryNav.astro';
+import Hero from '../components/Hero.astro';
+import PostCard from '../components/PostCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
+const showDrafts = import.meta.env.PUBLIC_SHOW_DRAFTS === 'true';
+const posts = (await getCollection('posts', ({ data }) => showDrafts || !data.draft)).sort(
+	(a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+const latest = posts.slice(0, 5);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+	<div class="space-y-12">
+		<Hero />
+
+		<section class="space-y-4">
+			<div class="flex items-center justify-between">
+				<h2 class="text-2xl font-bold text-neutral-900 dark:text-white">最新記事</h2>
+				<a href="/category/projects" class="text-sm font-semibold text-orange-700 hover:text-orange-800 dark:text-orange-300">
+					すべての記事 →
+				</a>
+			</div>
+			{latest.length ? (
+				<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+					{latest.map((post) => (
+						<PostCard post={post} />
+					))}
+				</div>
+			) : (
+				<p class="text-sm text-neutral-600 dark:text-neutral-300">まだ記事がありません。</p>
+			)}
+		</section>
+
+		<section class="space-y-4">
+			<div class="flex items-center justify-between">
+				<h2 class="text-2xl font-bold text-neutral-900 dark:text-white">カテゴリから探す</h2>
+			</div>
+			<CategoryNav />
+		</section>
+
+		<AboutBlock />
+	</div>
+</BaseLayout>

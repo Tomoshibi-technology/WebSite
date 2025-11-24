@@ -1,0 +1,63 @@
+---
+import '../styles/global.css';
+
+type Props = {
+	title?: string;
+	description?: string;
+	canonical?: string;
+	ogImage?: string;
+	children?: any;
+};
+
+const {
+	title = 'Tomoshibi Technology',
+	description = 'ゆるく・楽しく・本気でロボットをつくるチームの創作ログ',
+	canonical,
+	ogImage,
+} = Astro.props as Props;
+
+const canonicalUrl = canonical ?? Astro.url?.href;
+---
+
+<!doctype html>
+<html lang="ja" class="scroll-smooth bg-neutral-50 text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-50">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+		<meta property="og:site_name" content="Tomoshibi Technology" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		{canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+		<meta property="og:type" content="website" />
+		{ogImage && <meta property="og:image" content={ogImage} />}
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		{ogImage && <meta name="twitter:image" content={ogImage} />}
+	</head>
+	<body>
+		<div class="mx-auto flex min-h-screen max-w-6xl flex-col px-4 pb-10 pt-8 sm:px-6 lg:px-8">
+			<header class="mb-10 flex items-center justify-between">
+				<a href="/" class="text-lg font-semibold text-neutral-900 dark:text-white">
+					Tomoshibi Technology
+				</a>
+				<nav class="flex items-center gap-4 text-sm font-medium text-neutral-600 dark:text-neutral-300">
+					<a href="/category/projects" class="hover:text-orange-600 dark:hover:text-orange-300">Projects</a>
+					<a href="/category/exhibitions" class="hover:text-orange-600 dark:hover:text-orange-300">Exhibitions</a>
+					<a href="/category/tech" class="hover:text-orange-600 dark:hover:text-orange-300">Tech</a>
+					<a href="/category/members" class="hover:text-orange-600 dark:hover:text-orange-300">Members</a>
+					<a href="/about" class="hover:text-orange-600 dark:hover:text-orange-300">About</a>
+				</nav>
+			</header>
+			<main class="flex-1 space-y-12">
+				<slot />
+			</main>
+			<footer class="mt-12 border-t border-neutral-200 pt-6 text-sm text-neutral-500 dark:border-neutral-800 dark:text-neutral-400">
+				© {new Date().getFullYear()} Tomoshibi Technology. All rights reserved.
+			</footer>
+		</div>
+	</body>
+</html>

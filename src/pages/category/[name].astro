@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content';
+import PostCard from '../../components/PostCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+	const CATEGORY_LIST = ['projects', 'exhibitions', 'tech', 'members'] as const;
+	type Category = (typeof CATEGORY_LIST)[number];
+	const showDrafts = import.meta.env.PUBLIC_SHOW_DRAFTS === 'true';
+	const posts = await getCollection('posts', ({ data }) => showDrafts || !data.draft);
+	const sorted = posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+	return CATEGORY_LIST.map((name) => ({
+		params: { name },
+		props: {
+			name,
+			posts: sorted.filter((post) => post.data.category === name),
+		},
+	}));
+}
+
+type Category = 'projects' | 'exhibitions' | 'tech' | 'members';
+const { name, posts } = Astro.props as { name: Category; posts: Awaited<ReturnType<typeof getCollection>> };
+
+const titleMap: Record<Category, string> = {
+	projects: 'Projects',
+	exhibitions: 'Exhibitions',
+	tech: 'Tech',
+	members: 'Members',
+};
+const descriptionMap: Record<Category, string> = {
+	projects: 'プロジェクト紹介と開発ログ',
+	exhibitions: '展示レポートと運営の裏側',
+	tech: '技術記事と実装ノート',
+	members: 'メンバー紹介とチーム文化',
+};
+---
+
+<BaseLayout title={`${titleMap[name]} | Tomoshibi Technology`} description={descriptionMap[name]}>
+	<section class="space-y-4">
+		<div class="space-y-2">
+			<p class="text-sm font-semibold uppercase tracking-wide text-orange-700 dark:text-orange-300">Category</p>
+			<h1 class="text-3xl font-bold text-neutral-900 dark:text-white">{titleMap[name]}</h1>
+			<p class="text-sm text-neutral-600 dark:text-neutral-300">{descriptionMap[name]}</p>
+		</div>
+
+		{posts.length ? (
+			<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+				{posts.map((post) => (
+					<PostCard post={post} />
+				))}
+			</div>
+		) : (
+			<p class="text-sm text-neutral-600 dark:text-neutral-300">このカテゴリの記事はまだありません。</p>
+		)}
+	</section>
+</BaseLayout>

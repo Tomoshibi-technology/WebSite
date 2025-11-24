@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type Props = {
+	post: CollectionEntry<'posts'>;
+};
+
+const { post } = Astro.props;
+const { data } = post;
+const formattedDate = new Date(data.date).toLocaleDateString('ja-JP', {
+	year: 'numeric',
+	month: 'short',
+	day: 'numeric',
+});
+---
+
+<article class="flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900">
+	{data.heroImage && (
+		<div class="aspect-[16/9] overflow-hidden">
+			<img src={data.heroImage} alt={data.title} class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+		</div>
+	)}
+	<div class="flex flex-1 flex-col gap-3 p-5">
+		<div class="flex items-center gap-2">
+			<span class="rounded-full bg-orange-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-orange-700 dark:bg-orange-900/50 dark:text-orange-200">
+				{data.category}
+			</span>
+			<span class="text-xs text-neutral-500 dark:text-neutral-400">{formattedDate}</span>
+		</div>
+		<h3 class="text-lg font-semibold text-neutral-900 dark:text-white">
+			<a href={`/posts/${post.slug}`} class="hover:underline">
+				{data.title}
+			</a>
+		</h3>
+		<p class="text-sm text-neutral-600 line-clamp-3 dark:text-neutral-300">{data.summary}</p>
+		{data.tags && (
+			<div class="mt-auto flex flex-wrap gap-2 text-xs text-neutral-500 dark:text-neutral-300">
+				{data.tags.map((tag) => (
+					<span class="rounded-full bg-neutral-100 px-2 py-1 dark:bg-neutral-800" aria-label={`タグ: ${tag}`}>
+						#{tag}
+					</span>
+				))}
+			</div>
+		)}
+	</div>
+</article>

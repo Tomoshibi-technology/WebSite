@@ -1,0 +1,25 @@
+---
+const categories = [
+	{ name: 'Projects', href: '/category/projects', description: 'プロジェクトや展示のまとめ' },
+	{ name: 'Tech', href: '/category/tech', description: '技術記事と実装ログ' },
+	{ name: 'Exhibitions', href: '/category/exhibitions', description: '展示レポートや運営の裏側' },
+	{ name: 'Members', href: '/category/members', description: 'メンバー紹介と文化' },
+];
+---
+
+<section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+	{categories.map((cat) => (
+		<a
+			href={cat.href}
+			class="group flex h-full flex-col rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900"
+		>
+			<div class="flex items-center justify-between">
+				<h3 class="text-lg font-semibold text-neutral-900 dark:text-white">{cat.name}</h3>
+				<span class="rounded-full bg-orange-100 px-2 py-1 text-xs font-semibold text-orange-700 group-hover:bg-orange-200 dark:bg-orange-900/40 dark:text-orange-200">
+					GO
+				</span>
+			</div>
+			<p class="mt-2 text-sm text-neutral-600 dark:text-neutral-300">{cat.description}</p>
+		</a>
+	))}
+</section>

@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About | Tomoshibi Technology" description="ゆるく・楽しく・本気でロボットをつくるチームの創作ログ">
+	<section class="space-y-6">
+		<div>
+			<p class="text-sm font-semibold uppercase tracking-wide text-orange-700 dark:text-orange-300">About</p>
+			<h1 class="mt-1 text-3xl font-bold text-neutral-900 dark:text-white">Tomoshibi Technology</h1>
+			<p class="mt-3 text-base text-neutral-600 dark:text-neutral-300">
+				ゆるく・楽しく・本気でロボットをつくるチームの創作ログ。プロジェクトや展示の裏側、技術記事、メンバー紹介を通じて文化と技術を発信します。
+			</p>
+		</div>
+
+		<div class="grid gap-6 md:grid-cols-2">
+			<div class="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
+				<h2 class="text-lg font-semibold text-neutral-900 dark:text-white">コンセプト</h2>
+				<p class="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+					「ゆるく・楽しく・本気でロボットをつくるチームの創作ログ」。緩いつながりでロボットを作り、活動・技術・展示・メンバーを外部に発信します。
+				</p>
+			</div>
+
+			<div class="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
+				<h2 class="text-lg font-semibold text-neutral-900 dark:text-white">デザイン方針</h2>
+				<ul class="mt-2 space-y-2 text-sm text-neutral-600 dark:text-neutral-300">
+					<li>白/黒 + アクセントカラー #F6A623</li>
+					<li>写真・動画を大きく、技術記事はシンプルに</li>
+					<li>プロジェクト紹介はカジュアルな語り口で</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
+			<h2 class="text-lg font-semibold text-neutral-900 dark:text-white">カテゴリ</h2>
+			<ul class="mt-3 grid gap-3 sm:grid-cols-2">
+				<li>
+					<h3 class="text-base font-semibold text-neutral-900 dark:text-white">Projects</h3>
+					<p class="text-sm text-neutral-600 dark:text-neutral-300">プロジェクト紹介と開発ログ</p>
+				</li>
+				<li>
+					<h3 class="text-base font-semibold text-neutral-900 dark:text-white">Exhibitions</h3>
+					<p class="text-sm text-neutral-600 dark:text-neutral-300">展示レポートと運営の裏側</p>
+				</li>
+				<li>
+					<h3 class="text-base font-semibold text-neutral-900 dark:text-white">Tech</h3>
+					<p class="text-sm text-neutral-600 dark:text-neutral-300">技術記事と実装ノート</p>
+				</li>
+				<li>
+					<h3 class="text-base font-semibold text-neutral-900 dark:text-white">Members</h3>
+					<p class="text-sm text-neutral-600 dark:text-neutral-300">メンバー紹介とチーム文化</p>
+				</li>
+			</ul>
+		</div>
+	</section>
+</BaseLayout>

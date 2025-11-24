@@ -1,0 +1,25 @@
+---
+title: "FieldLinker Display のまとめ"
+date: 2024-05-10
+category: projects
+summary: "FieldLinker Display / Swarm の開発経緯と仕組み、展示で得た学びを振り返ります。"
+tags: ["display", "ble", "robotics"]
+author: "Tomoshibi Technology"
+---
+
+## プロジェクト概要
+
+FieldLinker Display は、複数の小型デバイスを協調させて動き回るディスプレイ表現を行うプロジェクトです。BLE を用いた同期制御と、軽量な位置決めアルゴリズムを実装しています。
+
+## 技術スタック
+
+- 無線: BLE Mesh ライクなシンプルプロトコル
+- ハード: 小型モジュール + LED マトリクス
+- ソフト: 簡易 RTOS 上でのスケジューリング
+
+## 展示での学び
+
+- 起動順序と同期のリカバリ手順を明確にすることで安定動作が向上
+- 観客からのフィードバックで「動きの意図」を補足するUIが必要と判明
+
+次の展示では、位置補正アルゴリズムの改善と UI 表示を追加して再挑戦します。
