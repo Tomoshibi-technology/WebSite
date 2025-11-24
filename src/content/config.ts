@@ -8,6 +8,7 @@ const posts = defineCollection({
 		date: z.coerce.date(),
 		category: z.enum(['projects', 'exhibitions', 'tech', 'members']),
 		tags: z.array(z.string()).optional(),
+		// 画像は文字列パスで指定（例: /images/xxx.jpg）
 		heroImage: z.string().optional(),
 		author: z.string().optional(),
 		draft: z.boolean().optional().default(false),

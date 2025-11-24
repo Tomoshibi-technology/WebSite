@@ -8,6 +8,7 @@ export async function getStaticPaths() {
 	const sorted = posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 	return sorted.map((post) => ({
+		// pass slug as string; Astro will match catch-all segment
 		params: { slug: post.slug },
 		props: { post, allPosts: sorted },
 	}));
